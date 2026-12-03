@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Смирнова — репетитор по английскому</title>
+<meta name="description" content="Индивидуальные занятия английским онлайн: разговорный, школа, подготовка к ОГЭ/ЕГЭ. Первый урок бесплатно.">
+<style>
+  :root {
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #5d6573;
+    --accent: #2f5bea;
+    --accent-dark: #2447bd;
+    --warm: #ffb347;
+    --line: #e8e2d6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { font-size: 28px; margin-bottom: 28px; }
+
+  /* Верхняя полоска */
+  header { padding: 16px 0; border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { font-weight: 700; font-size: 18px; }
+  .logo span { color: var(--accent); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+  nav a:hover { color: var(--accent); }
+
+  /* Кнопки */
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 12px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 17px; border: 0; cursor: pointer;
+    transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+  .btn.ghost:hover { background: var(--accent); color: #fff; }
+
+  /* Главный экран */
+  .hero { padding: 64px 0 48px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .tag { display: inline-block; background: #fff1d6; color: #8a5a00; padding: 6px 14px; border-radius: 99px; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+  .hero h1 { font-size: 42px; margin-bottom: 18px; }
+  .hero p { color: var(--muted); font-size: 19px; margin-bottom: 28px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .photo {
+    aspect-ratio: 1 / 1; border-radius: 28px;
+    background: linear-gradient(135deg, #cfdcff, #ffe3b8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 90px; box-shadow: 0 12px 40px rgba(47, 91, 234, .15);
+  }
+
+  /* Цифры */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; text-align: center; }
+  .fact b { display: block; font-size: 32px; color: var(--accent); }
+  .fact span { color: var(--muted); font-size: 15px; }
+
+  /* Карточки */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card h3 { font-size: 20px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 16px; }
+  .card .ico { font-size: 30px; margin-bottom: 10px; }
+
+  /* Цены */
+  .price { text-align: center; }
+  .price .sum { font-size: 34px; font-weight: 700; margin: 8px 0; }
+  .price .sum small { font-size: 16px; font-weight: 400; color: var(--muted); }
+  .price.best { border: 2px solid var(--accent); position: relative; }
+  .price.best::before {
+    content: "Популярное"; position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff; font-size: 13px; padding: 3px 12px; border-radius: 99px;
+  }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; text-align: center; }
+
+  /* Как проходит */
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px 18px 66px; position: relative; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+
+  /* Отзывы */
+  .quote { font-style: italic; }
+  .quote footer { margin-top: 12px; font-style: normal; font-size: 14px; color: var(--muted); }
+
+  /* Контакты */
+  .contact { background: var(--accent); color: #fff; border-radius: 24px; padding: 44px 28px; text-align: center; }
+  .contact h2 { margin-bottom: 10px; }
+  .contact p { opacity: .9; margin-bottom: 24px; }
+  .contact .btn { background: #fff; color: var(--accent); margin: 6px; }
+  .contact .btn:hover { background: #f0f3ff; }
+
+  footer.site { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 0 40px; }
+
+  /* Телефон */
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    section { padding: 40px 0; }
+    h2 { font-size: 24px; margin-bottom: 20px; }
+    nav { display: none; }
+    .hero { padding: 36px 0 28px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 17px; }
+    .photo { max-width: 240px; margin: 0 auto; font-size: 72px; order: -1; }
+    .hero .actions .btn { width: 100%; text-align: center; }
+    .facts, .grid { grid-template-columns: 1fr; }
+    .contact { padding: 34px 20px; }
+    .contact .btn { display: block; margin: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Anna<span>English</span></div>
+    <nav>
+      <a href="#about">Обо мне</a>
+      <a href="#programs">Занятия</a>
+      <a href="#prices">Цены</a>
+      <a href="#contact">Связаться</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Главный экран -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="tag">Первый урок бесплатно</span>
+        <h1>Заговорите на английском без страха и зубрёжки</h1>
+        <p>Индивидуальные занятия онлайн. Подберу программу под вашу цель: работа, поездки, школа или экзамен.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Записаться на пробный урок</a>
+          <a class="btn ghost" href="#programs">Что я преподаю</a>
+        </div>
+      </div>
+      <div class="photo" aria-label="Место для фото репетитора">👩‍🏫</div>
+    </div>
+  </section>
+
+  <!-- Цифры -->
+  <section style="padding-top:0">
+    <div class="wrap facts">
+      <div class="fact"><b>7 лет</b><span>преподаю английский</span></div>
+      <div class="fact"><b>120+</b><span>учеников обучила</span></div>
+      <div class="fact"><b>C1</b><span>мой уровень, сертификат IELTS</span></div>
+    </div>
+  </section>
+
+  <!-- Обо мне -->
+  <section id="about">
+    <div class="wrap">
+      <h2>Обо мне</h2>
+      <p style="max-width:640px">Привет! Меня зовут Анна. Я помогаю взрослым и школьникам перестать бояться говорить. На уроках мы больше разговариваем, чем делаем скучные упражнения. Объясняю простыми словами, поддерживаю и не ругаю за ошибки: на них мы как раз и учимся.</p>
+    </div>
+  </section>
+
+  <!-- Программы -->
+  <section id="programs">
+    <div class="wrap">
+      <h2>Чему учу</h2>
+      <div class="grid">
+        <div class="card"><div class="ico">💬</div><h3>Разговорный английский</h3><p>Говорим на живые темы, расширяем словарный запас, убираем страх речи.</p></div>
+        <div class="card"><div class="ico">🎒</div><h3>Школьная программа</h3><p>Подтяну оценки, помогу с домашкой и объясню то, что непонятно в классе.</p></div>
+        <div class="card"><div class="ico">🎯</div><h3>ОГЭ / ЕГЭ</h3><p>Разберём формат экзамена, отработаем задания и сдадим на нужный балл.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как проходит -->
+  <section>
+    <div class="wrap">
+      <h2>Как всё проходит</h2>
+      <ol class="steps">
+        <li>Вы пишете мне, и мы выбираем удобное время для пробного урока.</li>
+        <li>На бесплатном уроке я определяю ваш уровень и цель.</li>
+        <li>Составляю план занятий под вас, без лишней воды.</li>
+        <li>Занимаемся онлайн по видеосвязи, после каждого урока даю короткое задание.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Цены -->
+  <section id="prices">
+    <div class="wrap">
+      <h2>Стоимость занятий</h2>
+      <div class="grid">
+        <div class="card price"><h3>Пробный урок</h3><div class="sum">0 ₽</div><p>30 минут, знакомимся и определяем уровень</p></div>
+        <div class="card price best"><h3>Один урок</h3><div class="sum">1 500 ₽ <small>/ 60 мин</small></div><p>Индивидуально, онлайн</p></div>
+        <div class="card price"><h3>Пакет из 8 уроков</h3><div class="sum">11 200 ₽</div><p>Выгоднее: 1 400 ₽ за урок</p></div>
+      </div>
+      <p class="note">Цены на странице примерные, их можно поменять под себя.</p>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section>
+    <div class="wrap">
+      <h2>Отзывы учеников</h2>
+      <div class="grid">
+        <div class="card quote">«За два месяца перестал бояться говорить на работе. Очень понятно объясняет.»<footer>Дмитрий, менеджер</footer></div>
+        <div class="card quote">«Дочь подтянула английский с тройки до пятёрки, и ей реально нравятся уроки.»<footer>Мария, мама ученицы 8 класса</footer></div>
+        <div class="card quote">«Сдала ЕГЭ на 91 балл. Спасибо за подготовку и поддержку!»<footer>Полина, выпускница</footer></div>
+      </div>
+      <p class="note">Это примерные отзывы. Перед запуском замени их на настоящие.</p>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>Запишитесь на пробный урок</h2>
+        <p>Напишите мне, отвечу в течение дня и подберу удобное время.</p>
+        <a class="btn" href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn" href="mailto:hello@example.com">Написать на почту</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  © 2026 Анна Смирнова · Репетитор по английскому
+</footer>
+
+</body>
+</html>
