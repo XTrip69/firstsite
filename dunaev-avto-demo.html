@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Дунаев-Авто — автосервис в Аксёново (демо-макет)</title>
+<meta name="description" content="Автосервис в Аксёново, Раменский район. Диагностика, ТО, ремонт двигателя, ходовой, тормозов, кондиционеры, шиномонтаж.">
+<style>
+  :root {
+    --bg: #f4f4f2;
+    --dark: #1d2026;
+    --dark2: #2a2e36;
+    --card: #ffffff;
+    --text: #1d2026;
+    --muted: #626a77;
+    --accent: #f26a1b;
+    --accent-dark: #d3560f;
+    --line: #e3e3de;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; font-size: 17px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 56px 0; }
+  h1, h2, h3 { line-height: 1.2; }
+  h2 { font-size: 28px; margin-bottom: 26px; }
+  a { color: inherit; }
+
+  /* Демо-плашка */
+  .demo { background: #fff3cd; color: #6b5200; text-align: center; font-size: 14px; padding: 8px 12px; }
+
+  /* Шапка */
+  header { background: var(--dark); color: #fff; position: sticky; top: 0; z-index: 20; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; padding-bottom: 12px; }
+  .logo { font-weight: 800; font-size: 20px; letter-spacing: .3px; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 20px; }
+  nav a { color: #c9ced8; text-decoration: none; font-size: 15px; }
+  nav a:hover { color: #fff; }
+  .phone-top { color: #fff; text-decoration: none; font-weight: 700; white-space: nowrap; }
+
+  /* Кнопки */
+  .btn {
+    display: inline-block; padding: 15px 28px; border-radius: 12px; background: var(--accent);
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; text-align: center;
+    transition: background .15s, transform .15s;
+  }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; border: 2px solid #fff; color: #fff; }
+  .btn.ghost:hover { background: #fff; color: var(--dark); }
+  .btn.ghost.dark { border-color: var(--dark); color: var(--dark); }
+  .btn.ghost.dark:hover { background: var(--dark); color: #fff; }
+
+  /* Главный экран */
+  .hero { background: linear-gradient(135deg, var(--dark) 0%, #3a2a20 100%); color: #fff; padding: 64px 0 56px; }
+  .chip { display: inline-block; background: rgba(255,255,255,.12); padding: 7px 14px; border-radius: 99px; font-size: 14px; margin-bottom: 20px; }
+  .chip b { color: #ffc27a; }
+  .hero h1 { font-size: 42px; max-width: 700px; margin-bottom: 16px; }
+  .hero p { font-size: 19px; color: #d9dde5; max-width: 600px; margin-bottom: 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Плюсы */
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -34px; position: relative; }
+  .perk { background: var(--card); border-radius: 14px; padding: 18px; border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+  .perk .ico { font-size: 26px; }
+  .perk b { display: block; margin: 6px 0 2px; font-size: 16px; }
+  .perk span { color: var(--muted); font-size: 14px; }
+
+  /* Услуги */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .svc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .svc .ico { font-size: 26px; line-height: 1; }
+  .svc h3 { font-size: 17px; margin-bottom: 3px; }
+  .svc p { color: var(--muted); font-size: 14px; }
+  .svc .price { display: inline-block; margin-top: 6px; font-weight: 700; color: var(--accent-dark); font-size: 15px; }
+  .more { margin-top: 18px; color: var(--muted); font-size: 15px; }
+
+  /* Как записаться */
+  .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .steps li { counter-increment: s; background: var(--dark); color: #fff; border-radius: 14px; padding: 22px 18px; }
+  .steps li::before { content: "0" counter(s); display: block; font-size: 28px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .steps li span { color: #c9ced8; font-size: 15px; display: block; margin-top: 4px; }
+
+  /* Фото */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ph { aspect-ratio: 4 / 3; border-radius: 14px; background: repeating-linear-gradient(45deg, #e9e9e4, #e9e9e4 12px, #f0f0ec 12px, #f0f0ec 24px); border: 1px dashed #bdbdb4; display: flex; align-items: center; justify-content: center; color: #8a8a80; font-size: 15px; text-align: center; padding: 10px; }
+
+  /* Рейтинг */
+  .rating { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+  .rating .num { font-size: 56px; font-weight: 800; color: var(--accent); line-height: 1; }
+  .rating .stars { color: #f5a623; font-size: 22px; letter-spacing: 2px; }
+  .rating p { color: var(--muted); }
+
+  /* Контакты */
+  .contact { background: var(--dark); color: #fff; border-radius: 22px; padding: 38px 30px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+  .contact h2 { margin-bottom: 18px; }
+  .row { margin-bottom: 14px; }
+  .row small { display: block; color: #9aa1af; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+  .row b { font-size: 19px; }
+  .contact .actions { align-content: center; flex-direction: column; }
+  .contact .btn { width: 100%; }
+
+  footer.site { text-align: center; color: var(--muted); font-size: 13px; padding: 26px 20px 100px; }
+
+  /* Нижняя кнопка «Позвонить» на телефоне */
+  .callbar { display: none; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    section { padding: 40px 0; }
+    h2 { font-size: 24px; margin-bottom: 20px; }
+    nav { display: none; }
+    .logo { font-size: 18px; }
+    .hero { padding: 40px 0 52px; }
+    .hero h1 { font-size: 30px; }
+    .hero p { font-size: 17px; }
+    .actions .btn { width: 100%; }
+    .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -26px; gap: 10px; }
+    .perk { padding: 14px; overflow-wrap: anywhere; }
+    .services, .gallery { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps li { overflow-wrap: anywhere; }
+    .contact { grid-template-columns: 1fr; padding: 28px 20px; }
+    .rating { padding: 22px; }
+    .callbar {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(29,32,38,.96);
+    }
+    .callbar .btn { display: block; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Демо-макет для знакомства. Это не официальный сайт Дунаев-Авто: тексты и оформление можно менять.</div>
+
+<header>
+  <div class="wrap">
+    <div class="logo">Дунаев<span>-Авто</span></div>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#how">Как записаться</a>
+      <a href="#photos">Фото</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a class="phone-top" href="tel:+79169950077">+7 (916) 995-00-77</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="chip">★ <b>5.0</b> на Яндекс Картах · 133 оценки</span>
+      <h1>Автосервис в Аксёново: ремонт и обслуживание вашего авто</h1>
+      <p>Легковые автомобили и мотовездеходы. Отечественные и иностранные марки. Диагностика, ТО, ремонт и шиномонтаж в одном месте.</p>
+      <div class="actions">
+        <a class="btn" href="tel:+79169950077">Позвонить и записаться</a>
+        <a class="btn ghost" href="#services">Посмотреть услуги</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap perks">
+      <div class="perk"><div class="ico">🚗</div><b>Любые марки</b><span>Отечественные и иномарки</span></div>
+      <div class="perk"><div class="ico">🛵</div><b>Мотовездеходы</b><span>Ремонт и обслуживание</span></div>
+      <div class="perk"><div class="ico">🔧</div><b>Всё в одном месте</b><span>От масла до двигателя</span></div>
+      <div class="perk"><div class="ico">⭐</div><b>Рейтинг 5.0</b><span>По оценкам клиентов</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Что мы делаем</h2>
+      <div class="services">
+        <div class="svc"><div class="ico">❄️</div><div><h3>Кондиционеры</h3><p>Заправка и ремонт</p><span class="price">от 3 000 ₽</span></div></div>
+        <div class="svc"><div class="ico">💧</div><div><h3>Чистка форсунок</h3><p>Чистка инжектора</p><span class="price">от 3 000 ₽</span></div></div>
+        <div class="svc"><div class="ico">💻</div><div><h3>Компьютерная диагностика</h3><p>Найдём причину неисправности</p></div></div>
+        <div class="svc"><div class="ico">🛢️</div><div><h3>Замена масла</h3><p>И комплексное техобслуживание</p></div></div>
+        <div class="svc"><div class="ico">🛑</div><div><h3>Тормозная система</h3><p>Ремонт и замена деталей</p></div></div>
+        <div class="svc"><div class="ico">⚙️</div><div><h3>Ремонт двигателя</h3><p>Включая ремонт ГБЦ</p></div></div>
+        <div class="svc"><div class="ico">🔩</div><div><h3>Ходовая и амортизаторы</h3><p>Ремонт подвески</p></div></div>
+        <div class="svc"><div class="ico">⛓️</div><div><h3>Замена ремня ГРМ</h3><p>Вовремя, без поломок в дороге</p></div></div>
+        <div class="svc"><div class="ico">🛞</div><div><h3>Шиномонтаж</h3><p>Сезонная смена колёс</p></div></div>
+      </div>
+      <p class="more">Также: ремонт выхлопной системы, антикоррозийная обработка, покраска дисков, установка фаркопа. Точную цену подскажем по телефону.</p>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <h2>Как записаться</h2>
+      <ol class="steps">
+        <li>Звоните<span>Расскажите, что случилось с машиной</span></li>
+        <li>Согласуем время<span>Выберем удобный день</span></li>
+        <li>Диагностика<span>Назовём стоимость до начала работ</span></li>
+        <li>Ремонт<span>Сделаем и отдадим авто</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="photos" style="padding-top:0">
+    <div class="wrap">
+      <h2>Наш сервис</h2>
+      <div class="gallery">
+        <div class="ph">Здесь будет фото сервиса</div>
+        <div class="ph">Здесь будет фото работы мастеров</div>
+        <div class="ph">Здесь будет фото вашего оборудования</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="rating">
+        <div>
+          <div class="num">5.0</div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <div>
+          <b style="font-size:20px">Клиенты ценят нашу работу</b>
+          <p>133 оценки на Яндекс Картах. Отзывы можно прочитать на странице организации.</p>
+          <p style="margin-top:12px"><a class="btn ghost dark" href="https://yandex.ru/maps/org/dunaev_avto/119242293870/" target="_blank" rel="noopener">Смотреть отзывы</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Контакты</h2>
+          <div class="row"><small>Адрес</small><b>д. Аксёново, 1А, Раменский район, Московская область</b></div>
+          <div class="row"><small>Телефон</small><b><a href="tel:+79169950077" style="text-decoration:none">+7 (916) 995-00-77</a></b></div>
+          <div class="row"><small>Часы работы</small><b>Уточняйте по телефону</b></div>
+        </div>
+        <div class="actions" style="display:flex">
+          <a class="btn" href="tel:+79169950077">Позвонить</a>
+          <a class="btn ghost" href="https://yandex.ru/maps/org/dunaev_avto/119242293870/" target="_blank" rel="noopener">Как проехать</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">Демо-макет. Сайт сделан для знакомства и не является официальным сайтом организации.</footer>
+
+<div class="callbar"><a class="btn" href="tel:+79169950077">📞 Позвонить</a></div>
+
+</body>
+</html>
